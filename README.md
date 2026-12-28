@@ -4,6 +4,8 @@
 
 CardSync is a modern, responsive, and serverless single-page web application designed for mobile and desktop browsers. It allows users to scan business cards using their phone's camera, extract phone numbers instantly, and initiate a WhatsApp conversation with a pre-configured, custom message template in one tap.
 
+**Live Demo:** [cardsync-five.vercel.app](https://cardsync-five.vercel.app)
+
 No sign-in, account creation, or backend database is required. Everything runs entirely client-side in the browser.
 
 ---
@@ -70,3 +72,25 @@ Because CardSync is a static frontend application, it is perfectly suited for pl
 2. Sign in to [Vercel](https://vercel.com).
 3. Import the repository and click **Deploy**.
 4. Vercel will automatically host the application and set up continuous deployments (every push to `main` will redeploy the site).
+
+---
+
+## 📁 Project Structure
+
+```text
+├── index.html    # App markup, CDN imports (Lucide, Tesseract.js), capture & results views
+├── styles.css    # Responsive dark glassmorphism layout, animations, and modal styles
+├── app.js        # Camera stream, OCR pipeline, phone scoring, templates & wa.me redirection
+├── favicon.svg   # Custom SVG favicon
+└── LICENSE       # GNU Affero General Public License v3.0 (AGPL-3.0)
+```
+
+## 🔒 Camera Access & Privacy
+
+- Live camera streaming requires a **secure context** (`https://` or `http://localhost`). If camera access is blocked or unsupported, switch to the **Upload** tab to pick or capture an image directly.
+- OCR runs entirely in your browser via WebAssembly (Tesseract.js); card images and extracted phone numbers are never uploaded to a server.
+- Saved defaults (country code and message template) are stored locally in `localStorage`.
+
+## 📄 License
+
+Licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE).
